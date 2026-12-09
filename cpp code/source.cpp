@@ -31,6 +31,7 @@ class condition
             cout << "invalid operator in query";
             return 0;
     }
+    //parameterless member function to get boolean state of object
     condition(bool A, char OP, bool B)
     {
         a=A;
@@ -64,7 +65,21 @@ class condition
             condition.operator='#'
         break;
         case '"'
-            //write the next letters until it reaches another " to a string and assign it as the proper slot
+            //moves the position in the string forward by one to prevent it from reading the " symbol again
+            n++;
+            //creates an empty string to store the tag name in
+            string temp = "";
+            //puts everything between the quotation marks into the temp string
+            while (!query.at(n)=='"')
+            {
+                temp.append(query.at(n));
+                n++
+            }
+            if (condition.operator=='|' || condition.operator=='&' || condition.operator=='#')
+                condition.a = //database search for the string (name_of_current_datapoint.count())
+            else
+                condition.b = //database search for the string (name_of_current_datapoint.count())
+        break;
         case ')'
             return condition;
         default:
