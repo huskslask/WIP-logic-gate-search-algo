@@ -16,9 +16,13 @@ class datapoint
 class condition
 {
     public:
-        bool a, b;
+        //bool a, b;
+        optional<string> strA, strB;
+        optional<condition> condA, condB;
         char operator = '|';
+        /*
     bool state()
+    //parameterless member function to get boolean state of object
     {
         switch (operator)
         case '&':
@@ -31,13 +35,33 @@ class condition
             cout << "invalid operator in query";
             return 0;
     }
-    //parameterless member function to get boolean state of object
-    condition(bool A, char OP, bool B)
+    */
+    //constructor for if condition is created from two conditions
+    condition(condition a, condition b)
     {
-        a=A;
-        b=B;
-        operator=OP;
+        condA=a;
+        condB=b;
     }
+    //constructor for if condition is created from string + condition
+    condition(string a, condition b)
+    {
+        strA=a;
+        condB=b;
+    }
+    //constructor for if condition is created from condition + string
+    condition(condition a, string b)
+    {
+        condA=a;
+        strB=b;
+    }
+    //constructor for if condition is created from two strings
+    condition(string a, string b)
+    {
+        strA=a;
+        strB=b;
+    }
+    
+    
 }
 //converts the query into a tree of conditions
 /* add a class soon */parser ()
