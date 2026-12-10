@@ -47,29 +47,35 @@ class condition
     
 }
 //converts the query into a tree of conditions
-/* add a class soon */parser ()
+condition parser()
 {
-    condition 
+    condition COND
     while (int n =< query.size())
     {
         switch (query.at(n))
         case '('
         if (n => 2)
             {
-            if (condition.operator=='|' || condition.operator=='&' || condition.operator=='#')
-                condition.a = //value of what is being referred to 
+            if (COND.operator=='|' || COND.operator=='&' || COND.operator=='#')
+            {
+                n++
+                COND.condA = parser()
+            }
             else
-                condition.b = //value of what is being referred to
+            {   
+                n++
+                COND.condB = parser()
+            }
         }
         break;
         case '&'
-            condition.operator='&'
+            COND.operator='&'
         break;
         case '|'
-            condition.operator='|'
+            COND.operator='|'
         break;
         case '#'
-            condition.operator='#'
+            COND.operator='#'
         break;
         case '"'
             //moves the position in the string forward by one to prevent it from reading the " symbol again
@@ -82,13 +88,13 @@ class condition
                 temp.append(query.at(n));
                 n++
             }
-            if (condition.operator=='|' || condition.operator=='&' || condition.operator=='#')
-                condition.a = //database search for the string (name_of_current_datapoint.count())
+            if (COND.operator=='|' || COND.operator=='&' || COND.operator=='#')
+                COND.strA = temp
             else
-                condition.b = //database search for the string (name_of_current_datapoint.count())
+                COND.strB = temp
         break;
         case ')'
-            return condition;
+            return COND;
         default:
         n++;
 
