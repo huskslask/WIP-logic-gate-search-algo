@@ -20,10 +20,19 @@ class condition
         optional<string> strA, strB;
         optional<condition> condA, condB;
         char operator = '|';
-        /*
-    bool state()
-    //parameterless member function to get boolean state of object
+        //member function to get boolean state of object
+    bool state(datapoint data)
     {
+        //creates the variables a and b and gives them values based off of if they are strings or conditions
+        bool a,b;
+        if (strA.has_value())
+            a = data.tags.count(strA);
+        else if (condA.has_value())
+            a = condA.state(data)
+        if (strB.has_value())
+            b = data.tags.count(strB);
+        else if (condB.has_value())
+            b = condB.state(data)
         switch (operator)
         case '&':
             return (a&&b);
@@ -35,32 +44,6 @@ class condition
             cout << "invalid operator in query";
             return 0;
     }
-    */
-    //constructor for if condition is created from two conditions
-    condition(condition a, condition b)
-    {
-        condA=a;
-        condB=b;
-    }
-    //constructor for if condition is created from string + condition
-    condition(string a, condition b)
-    {
-        strA=a;
-        condB=b;
-    }
-    //constructor for if condition is created from condition + string
-    condition(condition a, string b)
-    {
-        condA=a;
-        strB=b;
-    }
-    //constructor for if condition is created from two strings
-    condition(string a, string b)
-    {
-        strA=a;
-        strB=b;
-    }
-    
     
 }
 //converts the query into a tree of conditions
